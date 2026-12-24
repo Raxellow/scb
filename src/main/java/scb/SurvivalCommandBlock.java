@@ -42,6 +42,10 @@ public class SurvivalCommandBlock extends JavaPlugin implements Listener {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getHand() != EquipmentSlot.HAND) return;
         Player player = event.getPlayer();
         Block block = event.getClickedBlock();
+        if (block != null && block.getType() == Material.COMMAND_BLOCK) {
+    player.sendMessage(Component.text("SCB click: allowed=" + allowed(player, block)
+        + " sneaking=" + player.isSneaking()));
+}
         // Sneak to place things against the block; op + creative gets the normal screen.
         if (block == null || player.isSneaking() || !allowed(player, block)) return;
         if (player.isOp() && player.getGameMode() == GameMode.CREATIVE) return;
