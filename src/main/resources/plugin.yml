@@ -1,0 +1,4 @@
+name: SurvivalCommandBlock
+version: '1.0'
+main: scb.SurvivalCommandBlock
+api-version: '26.2'
