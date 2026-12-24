@@ -28,13 +28,15 @@ public class SurvivalCommandBlock extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(this, this);
     }
 
-    private boolean allowed(Player player, Block block) {
-        return player.getScoreboardTags().contains("scb_user")
-            && block.getType() == Material.COMMAND_BLOCK
-            && block.getWorld()
-                .getNearbyEntities(block.getLocation().add(0.5, 0, 0.5), 0.1, 0.1, 0.1)
-                .stream()
-                .anyMatch(e -> e instanceof Marker && e.getScoreboardTags().contains("scb_block"));
+       private boolean allowed(Player player, Block block) {
+        boolean tag = player.getScoreboardTags().contains("scb_user");
+        boolean marker = block.getWorld().getEntitiesByClass(Marker.class).stream()
+            .anyMatch(m -> m.getScoreboardTags().contains("scb_block")
+                && m.getLocation().getBlock().equals(block));
+        if (!tag || !marker) {
+            player.sendMessage(Component.text("SCB check: tag=" + tag + " marker=" + marker));
+        }
+        return tag && marker && block.getType() == Material.COMMAND_BLOCK;
     }
 
     @EventHandler
